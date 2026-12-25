@@ -1,0 +1,11 @@
+Completed bundle 5
+Completed bundle 2
+Completed bundle 3
+Completed bundle 4
+Completed bundle 1
+Completed bundle 0
+{
+  "wall_seconds": 562.5434456860094,
+  "cpu_seconds": 1118.1121817360001,
+  "max_rss_kib": 648564
+}

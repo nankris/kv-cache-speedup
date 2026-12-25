@@ -1,5 +1,7 @@
 # 02: The CPU pilot contradicts the GPU number in the same cell
 
+> Correction: the causal diagnosis below is superseded by [Causal claims exceed measurements](08-causal-claims-exceed-measurements.md). The original observation is retained.
+
 - **Found by:** an independent read-only review of the repo on 21 Oct 2026, 21:13-21:18 IST. Numbers and paths below come from that review, which checked them against the repo's results files.
 
 ## Issue and evidence

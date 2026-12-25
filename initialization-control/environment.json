@@ -1,0 +1,268 @@
+{
+  "torch": "2.14.1+cpu",
+  "transformers": "5.20.2",
+  "numpy": "2.5.4",
+  "python": "3.12.15",
+  "platform": "Linux-6.12.94+-x86_64-with-glibc2.41",
+  "threads": 2,
+  "wall_seconds": 562.5434456860094,
+  "cpu_seconds": 1118.1121817360001,
+  "max_rss_kib": 648564,
+  "checks": [
+    {
+      "bundle": 5,
+      "width": 128,
+      "prompt": 64,
+      "max_abs_logit_difference": 5.364418029785156e-07
+    },
+    {
+      "bundle": 5,
+      "width": 128,
+      "prompt": 512,
+      "max_abs_logit_difference": 4.246830940246582e-07
+    },
+    {
+      "bundle": 5,
+      "width": 1024,
+      "prompt": 64,
+      "max_abs_logit_difference": 2.652406692504883e-06
+    },
+    {
+      "bundle": 5,
+      "width": 1024,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.5762786865234375e-06
+    },
+    {
+      "bundle": 2,
+      "width": 128,
+      "prompt": 64,
+      "max_abs_logit_difference": 4.172325134277344e-07
+    },
+    {
+      "bundle": 2,
+      "width": 128,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.8743019104003906e-07
+    },
+    {
+      "bundle": 2,
+      "width": 1024,
+      "prompt": 64,
+      "max_abs_logit_difference": 2.86102294921875e-06
+    },
+    {
+      "bundle": 2,
+      "width": 1024,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.337860107421875e-06
+    },
+    {
+      "bundle": 3,
+      "width": 128,
+      "prompt": 64,
+      "max_abs_logit_difference": 4.172325134277344e-07
+    },
+    {
+      "bundle": 3,
+      "width": 128,
+      "prompt": 512,
+      "max_abs_logit_difference": 4.6566128730773926e-07
+    },
+    {
+      "bundle": 3,
+      "width": 1024,
+      "prompt": 64,
+      "max_abs_logit_difference": 3.6954879760742188e-06
+    },
+    {
+      "bundle": 3,
+      "width": 1024,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.4570693969726562e-06
+    },
+    {
+      "bundle": 4,
+      "width": 128,
+      "prompt": 64,
+      "max_abs_logit_difference": 4.470348358154297e-07
+    },
+    {
+      "bundle": 4,
+      "width": 128,
+      "prompt": 512,
+      "max_abs_logit_difference": 4.76837158203125e-07
+    },
+    {
+      "bundle": 4,
+      "width": 1024,
+      "prompt": 64,
+      "max_abs_logit_difference": 3.0100345611572266e-06
+    },
+    {
+      "bundle": 4,
+      "width": 1024,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.0994415283203125e-06
+    },
+    {
+      "bundle": 1,
+      "width": 128,
+      "prompt": 64,
+      "max_abs_logit_difference": 4.0978193283081055e-07
+    },
+    {
+      "bundle": 1,
+      "width": 128,
+      "prompt": 512,
+      "max_abs_logit_difference": 4.172325134277344e-07
+    },
+    {
+      "bundle": 1,
+      "width": 1024,
+      "prompt": 64,
+      "max_abs_logit_difference": 2.86102294921875e-06
+    },
+    {
+      "bundle": 1,
+      "width": 1024,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.1962990760803223e-06
+    },
+    {
+      "bundle": 0,
+      "width": 128,
+      "prompt": 64,
+      "max_abs_logit_difference": 4.76837158203125e-07
+    },
+    {
+      "bundle": 0,
+      "width": 128,
+      "prompt": 512,
+      "max_abs_logit_difference": 4.76837158203125e-07
+    },
+    {
+      "bundle": 0,
+      "width": 1024,
+      "prompt": 64,
+      "max_abs_logit_difference": 3.0994415283203125e-06
+    },
+    {
+      "bundle": 0,
+      "width": 1024,
+      "prompt": 512,
+      "max_abs_logit_difference": 3.039836883544922e-06
+    }
+  ],
+  "configs": {
+    "128": {
+      "transformers_version": "5.20.2",
+      "architectures": null,
+      "output_hidden_states": false,
+      "return_dict": true,
+      "dtype": null,
+      "chunk_size_feed_forward": 0,
+      "is_encoder_decoder": false,
+      "id2label": {
+        "0": "LABEL_0",
+        "1": "LABEL_1"
+      },
+      "label2id": {
+        "LABEL_0": 0,
+        "LABEL_1": 1
+      },
+      "problem_type": null,
+      "vocab_size": 256,
+      "hidden_size": 128,
+      "intermediate_size": 384,
+      "num_hidden_layers": 2,
+      "num_attention_heads": 4,
+      "num_key_value_heads": 2,
+      "head_dim": 64,
+      "hidden_act": "silu",
+      "max_position_embeddings": 2048,
+      "initializer_range": 0.02,
+      "rms_norm_eps": 1e-06,
+      "use_cache": true,
+      "tie_word_embeddings": false,
+      "rope_parameters": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      },
+      "attention_bias": false,
+      "use_sliding_window": false,
+      "sliding_window": null,
+      "max_window_layers": 28,
+      "layer_types": [
+        "full_attention",
+        "full_attention"
+      ],
+      "attention_dropout": 0.0,
+      "pad_token_id": null,
+      "bos_token_id": null,
+      "eos_token_id": null,
+      "_name_or_path": "",
+      "model_type": "qwen3",
+      "output_attentions": false
+    },
+    "1024": {
+      "transformers_version": "5.20.2",
+      "architectures": null,
+      "output_hidden_states": false,
+      "return_dict": true,
+      "dtype": null,
+      "chunk_size_feed_forward": 0,
+      "is_encoder_decoder": false,
+      "id2label": {
+        "0": "LABEL_0",
+        "1": "LABEL_1"
+      },
+      "label2id": {
+        "LABEL_0": 0,
+        "LABEL_1": 1
+      },
+      "problem_type": null,
+      "vocab_size": 256,
+      "hidden_size": 1024,
+      "intermediate_size": 3072,
+      "num_hidden_layers": 2,
+      "num_attention_heads": 16,
+      "num_key_value_heads": 8,
+      "head_dim": 64,
+      "hidden_act": "silu",
+      "max_position_embeddings": 2048,
+      "initializer_range": 0.02,
+      "rms_norm_eps": 1e-06,
+      "use_cache": true,
+      "tie_word_embeddings": false,
+      "rope_parameters": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      },
+      "attention_bias": false,
+      "use_sliding_window": false,
+      "sliding_window": null,
+      "max_window_layers": 28,
+      "layer_types": [
+        "full_attention",
+        "full_attention"
+      ],
+      "attention_dropout": 0.0,
+      "pad_token_id": null,
+      "bos_token_id": null,
+      "eos_token_id": null,
+      "_name_or_path": "",
+      "model_type": "qwen3",
+      "output_attentions": false
+    }
+  },
+  "bundle_order": [
+    5,
+    2,
+    3,
+    4,
+    1,
+    0
+  ],
+  "plan_sha256": "371f4dcb6c3cf95019225fd038397671ca20fd0e8440753a14c0c946f7be654a"
+}

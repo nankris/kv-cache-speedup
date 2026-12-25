@@ -1,0 +1,52 @@
+{
+  "n_bundles": 6,
+  "blocks_per_bundle": 6,
+  "timing_rows": 288,
+  "bundle_endpoints": [
+    {
+      "bundle": 0,
+      "weight_seed": 101,
+      "token_seed": 201,
+      "contrast": 2.478886451595653
+    },
+    {
+      "bundle": 1,
+      "weight_seed": 102,
+      "token_seed": 202,
+      "contrast": 2.505099447838881
+    },
+    {
+      "bundle": 2,
+      "weight_seed": 103,
+      "token_seed": 203,
+      "contrast": 3.711358034415089
+    },
+    {
+      "bundle": 3,
+      "weight_seed": 104,
+      "token_seed": 204,
+      "contrast": 3.009008989504124
+    },
+    {
+      "bundle": 4,
+      "weight_seed": 105,
+      "token_seed": 205,
+      "contrast": 2.5639236799978584
+    },
+    {
+      "bundle": 5,
+      "weight_seed": 106,
+      "token_seed": 206,
+      "contrast": 2.6119428384499104
+    }
+  ],
+  "contrast": 2.782815737889048,
+  "ci95_log_t": [
+    2.3586393384334854,
+    3.2832757873809837
+  ],
+  "max_abs_logit_difference": 3.6954879760742188e-06,
+  "numerical_valid": true,
+  "decision": "direction replicated",
+  "limitations": "Same CPU session; untrained architectures; weights and token sequence vary together; approximate log-t assumptions with six bundles."
+}

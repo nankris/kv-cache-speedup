@@ -22,16 +22,30 @@ The first BF16 512-prompt/256-output pair diverged in generated token hashes. Th
 
 ## Reproduction and artifacts
 
-Local analysis needs Python with numpy and matplotlib. GPU dependencies: PyTorch from the Colab runtime (exact version recorded in each environment.json), transformers==4.57.1, accelerate, huggingface_hub. Upload scripts/gpu_benchmark.py to /content/kvcache/scripts/gpu_benchmark.py and run it as a Python process; all generation runs on CUDA. GPU script acquires an experiment-local lock to prevent duplicate benchmark processes. For interruption recovery, restore results/gpu to that experiment directory before relaunching in the same environment. Each saved generated-token JSON can be checked against its CSV hash. Run scripts/validate_gpu.py and scripts/gpu_analyze.py on downloaded results.
+The historical local analysis needs Python with numpy, pandas and matplotlib. GPU dependencies: PyTorch from the Colab runtime (exact version recorded in each environment.json), transformers==4.57.1, accelerate, huggingface_hub. Upload scripts/gpu_benchmark.py to ./scripts/gpu_benchmark.py and run it as a Python process; all generation runs on CUDA. GPU script acquires an experiment-local lock to prevent duplicate benchmark processes. For interruption recovery, restore results/gpu to that experiment directory before relaunching in the same environment. Each saved generated-token JSON can be checked against its CSV hash. Run scripts/validate_gpu.py and scripts/gpu_analyze.py on downloaded results.
 
-Figures: slowdown.png, timing.png, memory.png, and table.png in figures/. Historical chart.png is the original incomplete CPU pilot chart. Legacy scripts/benchmark.py and scripts/analyze.py reproduce only that original CPU protocol; use the gpu_ scripts for the current publication result. The colab_ scripts are operational helpers for the Colab session and work under /content/kvcache.
+Figures: slowdown.png, timing.png, memory.png, and table.png in figures/. Historical chart.png is the original incomplete CPU pilot chart. Legacy scripts/benchmark.py and scripts/analyze.py reproduce only that original CPU protocol; use the gpu_ scripts for the current publication result. The colab_ scripts are operational helpers for the Colab session and work under ..
 
-The usage CLI exposes only the account-level balance and rate, and other jobs on the same account may run at the same time. I recorded the balance before and after and disclose below that CU cannot be attributed precisely.
-
-Optional-model scope: the FP32 primary timing (31.74 s uncached for the 512-prompt/256-output pair on its first repeat) implies the larger model's full matrix is not quick. Qwen3-1.7B is omitted; the full 0.6B matrix remains mandatory. scripts/gpu_benchmark.py defaults to the primary model; --models 0.6B 1.7B enables a separate larger-model replication for future work. A completion watcher terminates only this experiment's original two-model process after its primary timing and memory files finish, to avoid beginning the optional model.
+Optional-model scope: the FP32 primary timing (31.74 s uncached for the 512-prompt/256-output pair on its first repeat) implies the larger model's full matrix is not quick. Qwen3-1.7B is omitted; the full 0.6B matrix remains mandatory. scripts/gpu_benchmark.py defaults to the primary model; --models 0.6B 1.7B enables a separate larger-model replication for future work.
 
 ## Final outcome and resource use
 
 **DISPROVEN for the amended FP32 ≥5× hypothesis:** the 256-output-token slowdown is **1.93×**, paired repeat-bootstrap 95% CI **1.92–1.94×**. All 60 primary GPU runs completed and saved generated tokens match exactly across modes and repeats. The hook check confirms CUDA inputs of lengths 64,1,1,1 with caching and 64,65,66,67 without. KV backing storage exactly matches 224 KiB per cached FP32 token; the CUDA allocation increase also includes persistent non-KV outputs and allocator rounding. The CPU 6.21× short pilot remains a separate side note.
 
 GPU: **NVIDIA L4**. The Colab session was created at 2026-10-17 05:37:19 UTC and terminated at 05:55:29 UTC (18.17 minutes). **Estimated experiment usage: 0.47 CU**, using session duration × the observed 1.54 CU/hour reduction in account rate after stopping this session. The account balance fell 163.67 → 162.84 (**0.83 CU total**), including another job running on the same account. Exact per-session CU metering is unavailable, so 0.47 CU is explicitly an estimate; raw account/lifecycle evidence and calculation are in results/gpu/cost.json and usage_*.txt. No A100, paid external API or private data was used.
+
+## Controlled CPU follow-up
+
+The [follow-up plan](PLAN.md) separates uncertainty in the original L4 endpoint from a new architecture-size ablation. See [cache-mechanism](cache-mechanism/README.md) for raw timings, scripts and saved correctness checks. The untrained CPU probe is not a pretrained Qwen throughput benchmark. The article should not infer Python overhead dominance without a profiler trace; see [causal limitations](issues-found/08-causal-claims-exceed-measurements.md).
+
+## Initialization and continuation control
+
+The [initialization control](initialization-control/README.md) repeats the CPU contrast with six fresh weight/token bundles and six balanced blocks each. Its larger/smaller cache-benefit contrast is 2.78× (95% bundle-level log-t interval 2.36–3.28×). All bundle contrasts exceed one and saved logits meet the numerical tolerance. The direction persists, but the multiplier varies more than the earlier fixed-input timing interval suggested. This remains a single-session, random-weight CPU measurement.
+
+The [number audit](verification/number_audit_2026-10-26.md) traces the article and figure values to saved data and independently recomputes them. Historical results are unchanged.
+
+## Scope
+
+This repository measures the speed and memory cost of turning the KV cache on or off during greedy generation. It is unrelated to the 4-bit KV-cache stress test (FP16 vs Q8_0 vs Q4_0 cache quantization at 8K-32K) and unrelated to the KV-key bias CPU pilot.
+
+Path note: absolute Colab and local working-directory paths in scripts, logs and this README were replaced with paths relative to the repository root. Run the Colab helper scripts from the repository root.

@@ -1,0 +1,16 @@
+{"block": 0, "width": 1024, "prompt": 512, "output": 32, "cache": true, "seconds": 0.2489808309996988}
+{"block": 0, "width": 1024, "prompt": 512, "output": 32, "cache": false, "seconds": 3.580339840999841}
+{"block": 0, "width": 128, "prompt": 64, "output": 32, "cache": true, "seconds": 0.02278727800012348}
+{"block": 0, "width": 128, "prompt": 64, "output": 32, "cache": false, "seconds": 0.04433929700007866}
+{"block": 0, "width": 1024, "prompt": 64, "output": 32, "cache": true, "seconds": 0.09952921800004333}
+{"block": 0, "width": 1024, "prompt": 64, "output": 32, "cache": false, "seconds": 0.4969110859997272}
+{"block": 0, "width": 128, "prompt": 512, "output": 32, "cache": true, "seconds": 0.029564182000285655}
+{"block": 0, "width": 128, "prompt": 512, "output": 32, "cache": false, "seconds": 0.1850521060000574}
+{"block": 1, "width": 128, "prompt": 512, "output": 32, "cache": false, "seconds": 0.1778455470002882}
+{"block": 1, "width": 128, "prompt": 512, "output": 32, "cache": true, "seconds": 0.02783190399986779}
+{"block": 1, "width": 128, "prompt": 64, "output": 32, "cache": false, "seconds": 0.044548355999722844}
+{"block": 1, "width": 128, "prompt": 64, "output": 32, "cache": true, "seconds": 0.02159598400021423}
+{"block": 1, "width": 1024, "prompt": 512, "output": 32, "cache": false, "seconds": 3.4246624500001417}
+{"block": 1, "width": 1024, "prompt": 512, "output": 32, "cache": true, "seconds": 0.20427192199986166}
+{"block": 1, "width": 1024, "prompt": 64, "output": 32, "cache": false, "seconds": 0.5418940950003162}
+{"block": 1, "width": 1024, "prompt": 64, "output": 32, "cache": true, "seconds": 0.09433881699987978}
